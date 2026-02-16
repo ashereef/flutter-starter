@@ -4,27 +4,19 @@ ENV DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update && apt-get install -y \
     curl git unzip xz-utils zip wget \
-    ca-certificates \
+    ca-certificates sudo \
     && rm -rf /var/lib/apt/lists/*
 
-ARG USERNAME=vscode
-ARG USER_UID=1000
-ARG USER_GID=$USER_UID
+# Use the existing ubuntu user (UID/GID 1000)
+RUN echo "ubuntu ALL=(root) NOPASSWD:ALL" > /etc/sudoers.d/ubuntu \
+    && chmod 0440 /etc/sudoers.d/ubuntu
 
-RUN groupadd --gid $USER_GID $USERNAME \
-    && useradd --uid $USER_UID --gid $USER_GID -m $USERNAME \
-    && apt-get update \
-    && apt-get install -y sudo \
-    && echo $USERNAME ALL=\(root\) NOPASSWD:ALL > /etc/sudoers.d/$USERNAME \
-    && chmod 0440 /etc/sudoers.d/$USERNAME \
-    && rm -rf /var/lib/apt/lists/*
+USER ubuntu
+WORKDIR /home/ubuntu
 
-USER $USERNAME
-WORKDIR /home/$USERNAME
+RUN git clone https://github.com/flutter/flutter.git -b stable /home/ubuntu/flutter
 
-RUN git clone https://github.com/flutter/flutter.git -b stable /home/$USERNAME/flutter
-
-ENV PATH="/home/$USERNAME/flutter/bin:/home/$USERNAME/flutter/bin/cache/dart-sdk/bin:${PATH}"
+ENV PATH="/home/ubuntu/flutter/bin:/home/ubuntu/flutter/bin/cache/dart-sdk/bin:${PATH}"
 
 RUN flutter precache --web \
     && flutter config --enable-web \
