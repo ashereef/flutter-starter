@@ -3,11 +3,9 @@ FROM ubuntu:24.04
 ENV DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update && apt-get install -y \
-    curl git unzip xz-utils zip libglu1-mesa wget \
-    ca-certificates chromium-browser \
+    curl git unzip xz-utils zip wget \
+    ca-certificates \
     && rm -rf /var/lib/apt/lists/*
-
-ENV CHROME_EXECUTABLE=/usr/bin/chromium-browser
 
 ARG USERNAME=vscode
 ARG USER_UID=1000
