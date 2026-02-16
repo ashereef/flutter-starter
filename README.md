@@ -11,7 +11,7 @@ This repository is pre-configured so you can develop Flutter apps directly in yo
 1. Click the green **"Code"** button on this repository
 2. Select the **"Codespaces"** tab
 3. Click **"Create codespace on main"**
-4. ☕ Wait 3-5 minutes for the environment to build (first time only — rebuilds are faster)
+4. Wait 3-5 minutes for the environment to build (first time only — rebuilds are faster)
 
 ### Step 2: Create a New Flutter Project
 
