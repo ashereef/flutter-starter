@@ -42,5 +42,5 @@
     "postCreateCommand": "flutter doctor && echo ' Flutter is ready! Run: flutter create my_app'",
 
     // Use the non-root user
-    "remoteUser": "vscode"
+    "remoteUser": "ubuntu"
 }
